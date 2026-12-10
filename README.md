@@ -1,3 +1,3 @@
-# Private
+# Xavier Marx solve file
 
-Locked page. Nothing to see without the passphrase.
+My solve file for Xavier Marx and the Missing Masterpieces.
