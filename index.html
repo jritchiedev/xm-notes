@@ -952,6 +952,9 @@ textarea.note { margin: 0.4rem 0 0.6rem; min-height: 3.2rem; resize: vertical; b
     <h2>From the book</h2>
     <ul id="proven-book"></ul>
 
+    <h2>On the boards</h2>
+    <ul id="forum-list"></ul>
+
     <h2>Still open</h2>
     <ul id="open-list"></ul>
   </section>
@@ -1494,6 +1497,27 @@ const LIMITS = [
   'No Ferris wheel, church, wealthy-family building, stadium, obelisk, water, carousel or statue close by in view'
 ];
 
+/* Ideas on the MysteriousWritings board and the Cowlazars Discord, by date. */
+const FORUM = [
+  ['Apr 2023', 'Turtle Pond floated for III (turtles bathe there). Dropped by the people who raised it: nothing record-setting.'],
+  ['Apr 2023', 'Cherry Hill Fountain proposed for XV. It stayed the board’s answer from then on.'],
+  ['Apr 23, 2023', 'Celebrity clue roundup on the board: Jason Alexander → Yankee Stadium already settled.'],
+  ['May 2023', 'The “acrostic shift” board check: each landmark’s letter at the artist’s age, read down the board’s columns. ECHO and UNDO from two columns; the other two never made words.'],
+  ['Jun 2023', 'Tragos read as “take the stand … plead the fifth” → Ellington on Fifth Avenue (IX). Madison Square Garden starts showing up for XIII: the court laid over the ice.'],
+  ['Jul 13, 2023', 'Dedication names anagrammed toward “Manhattan Treasure.”'],
+  ['Jul 16, 2023', 'Ritter’s “ttwenwtt” ciphered to MMUSEUMM, the tiny museum in a Manhattan elevator. Didn’t lead anywhere.'],
+  ['Aug 21, 2023', 'Class list matched against landmarks: Cherry Hill, Fort Clinton, Heine, Joan of Arc, MSG, MetLife, Puck Building, Untermyer, Yankee Stadium. Conclusion: New York State.'],
+  ['Feb 2024', '“How do you get New York from the Wil Wheaton clue?” Nobody could. Element 114 (Fl) and “New York, Florida” tried for the 114 on the board page.'],
+  ['Apr 2024', 'Wheaton’s bookshelf read as NY in Morse code (tall and short books).'],
+  ['Sep 4, 2024', 'A full landmark list on the board: 15 of the 16 we ended with, Madison Square Garden as XIII.'],
+  ['Oct 11, 2024', 'Lasker Rink suggested on the Cowlazars Discord from the class name Lou. It made an X with the other greens but no final X. Not taken up.'],
+  ['Dec 21, 2024', 'Ritter decoded on the board: shift +4, undo a two-rail fence, XAVIER MARX XXX.'],
+  ['Aug 2025', 'Several people report drawing four Xs and an X of the centres with every combo of their landmarks and searching. No find. None of them used Lasker.'],
+  ['Oct 2025', 'The board’s white columns summed in public: 19 and 35.'],
+  ['Nov 10, 2026', 'Roman board as a “3 out of 4” rule: white columns paired up to give C, I, A initials.'],
+  ['Nov 19, 2026', 'Clancy’s clue matched to SpongeBob episode numbers 36, 19, 35 on the Discord.']
+];
+
 const OPEN = [
   'The second way. The creators said there are at least two ways to the spot and that the Roman numerals “possibly” also lead to the proxy. No reading of the board gives a place.',
   'The board’s fourth column (46) and Clancy’s “ArrArrArrArrgh.”',
@@ -1707,6 +1731,7 @@ const ANAGRAM_PRESETS = [
     STATE_PUZZLES.forEach(r => st.append(el('tr', {}, el('td', { text: r[0] }), el('td', { text: r[1] }), el('td', { class: 'strong', text: r[2] }))));
     const fill = (id, arr) => { const u = $(id); u.replaceChildren(); arr.forEach(x => u.append(el('li', { text: x }))); };
     fill('#proven-book', BOOK_DECODES); fill('#open-list', OPEN);
+    const fb = $('#forum-list'); fb.replaceChildren(); FORUM.forEach(r => fb.append(el('li', {}, el('strong', { text: r[0] + ': ' }), r[1])));
     const lc = $('#solve-steps'); lc.replaceChildren();
     SOLVE.forEach(r => lc.append(el('div', { class: 'kv' }, el('dt', { text: r[0] }), el('dd', { text: r[1] }))));
     renderLeadLine();
@@ -2123,8 +2148,8 @@ const ANAGRAM_PRESETS = [
         if (e.target.value === 'custom' && !state.custom[t.n]) state.custom[t.n] = pointFor(t.n).slice();
         save(); renderAll();
       } });
-      t.options.forEach(o => sel.append(el('option', { value: o.id, text: o.name + ' (' + LABEL_WORD[o.label].toLowerCase() + ')' })));
-      sel.append(el('option', { value: 'custom', text: 'Your own point…' }));
+      t.options.slice().sort((x, y) => x.name.localeCompare(y.name)).forEach(o => sel.append(el('option', { value: o.id, text: o.name })));
+      sel.append(el('option', { value: 'custom', text: 'Custom point…' }));
       sel.value = state.picks[t.n];
       const row = el('div', { class: 'pick' + (state.picks[t.n] !== DEFAULT_PICKS[t.n] ? ' changed' : '') },
         el('label', { for: 'pick-' + t.n }, frameSwatch(t.frame), el('span', { class: 'pick-n', text: ROMAN[t.n] }), el('span', { class: 'pick-t', text: t.title })), sel);
